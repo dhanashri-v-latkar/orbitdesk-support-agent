@@ -298,12 +298,4 @@ code was reviewed and run against the automated test suite
 
 ---
 
-## 9. Submission checklist (for the Google Form)
 
-- [ ] GitHub repository link (push this directory, make sure it's public /
-      accessible without request)
-- [ ] `assets/graph_diagram.png` (already generated — attach directly, or
-      regenerate with `python scripts/make_diagram.py`)
-- [ ] Video recording link (4-7 min walkthrough per the assignment brief)
-- [ ] Exact model names/revisions — see §4 above
-- [ ] Hardware used — fill in §6 above with your actual machine's specs
