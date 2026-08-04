@@ -1,0 +1,22 @@
+{
+  "case_id": "Q-003",
+  "question": "Our data sync is not working. Can you tell me how to fix it?",
+  "expected_category": "supplied sample question",
+  "node_trace": [
+    "triage :: requires_clarification: vague phrasing, no specific detail (max_sim=0.19)",
+    "finalize :: classification=requires_clarification"
+  ],
+  "latency_seconds": 0.003,
+  "schema_valid": true,
+  "schema_error": "",
+  "final_response": {
+    "classification": "requires_clarification",
+    "answer": "I need a bit more detail before I can point you to a documented fix. To look into the sync issue, could you share: the workspace ID, the connection name or ID, its current state, the last successful refresh time, and the latest error code (if any)?",
+    "sources": [],
+    "confidence": 0.4,
+    "requires_human": false,
+    "reason": "The request describes a symptom without the object, error code, or identifying detail needed to select a documented troubleshooting path (see KB-006 troubleshooting guidance).",
+    "clarification_question": "To look into the sync issue, could you share: the workspace ID, the connection name or ID, its current state, the last successful refresh time, and the latest error code (if any)?",
+    "warnings": []
+  }
+}

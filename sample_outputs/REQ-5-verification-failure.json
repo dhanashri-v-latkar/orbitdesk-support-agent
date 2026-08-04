@@ -1,0 +1,36 @@
+{
+  "case_id": "REQ-5-verification-failure",
+  "question": "Can a Viewer create an API credential?",
+  "expected_category": "initial generated answer fails verification, then retries",
+  "node_trace": [
+    "triage :: answerable (max_sim=0.38)",
+    "retrieve :: 2 chunks kept, top score=0.38",
+    "generate :: attempt 1 via scripted-verification-failure-demo",
+    "verify :: failed: answer does not appear well-grounded in retrieved evidence (similarity=0.19 < 0.22); answer claims to have performed an unsupported account action",
+    "generate :: attempt 2 via scripted-verification-failure-demo",
+    "verify :: passed",
+    "finalize :: classification=answerable"
+  ],
+  "latency_seconds": 0.006,
+  "schema_valid": true,
+  "schema_error": "",
+  "final_response": {
+    "classification": "answerable",
+    "answer": "Viewers cannot create API credentials [KB-002]. In a similar past case an Admin created a workspace credential instead [CASE-1058].",
+    "sources": [
+      {
+        "source_id": "CASE-1058",
+        "passage": "Title: Viewer could not create an API credential\nSymptoms: User had the Viewer role; Developer settings were not visible\nResolution steps: Confirmed that Viewers cannot create API credentials; An Admin created a narrowly scoped workspace credential for the approved integration; The secret was transferred through the customer's approved secret-management process\nImportant limit: Support did not request or receive the credential secret."
+      },
+      {
+        "source_id": "KB-002",
+        "passage": "Viewer: A Viewer has read-only access to dashboards shared with them. A Viewer can download an export when the dashboard owner has enabled downloads. A Viewer cannot edit dashboards, create schedules, manage connections, change workspace settings or create API credentials."
+      }
+    ],
+    "confidence": 0.57,
+    "requires_human": false,
+    "reason": "The request maps to current OrbitDesk documentation.",
+    "clarification_question": null,
+    "warnings": []
+  }
+}

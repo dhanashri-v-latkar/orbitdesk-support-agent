@@ -1,0 +1,34 @@
+{
+  "case_id": "Q-002",
+  "question": "I am a read-only Viewer. Can I create an API credential for a reporting script?",
+  "expected_category": "supplied sample question",
+  "node_trace": [
+    "triage :: answerable (max_sim=0.31)",
+    "retrieve :: 2 chunks kept, top score=0.31",
+    "generate :: attempt 1 via template-offline-stub (NOT a Hugging Face model)",
+    "verify :: passed",
+    "finalize :: classification=answerable"
+  ],
+  "latency_seconds": 0.005,
+  "schema_valid": true,
+  "schema_error": "",
+  "final_response": {
+    "classification": "answerable",
+    "answer": "Based on the current documentation:\n- Title: Viewer could not create an API credential [CASE-1058]\n- Symptoms: User had the Viewer role; Developer settings were not visible\n- Resolution steps: Confirmed that Viewers cannot create API credentials; An Admin created a narrowly scoped workspace credential for the approved integration; The secret was transferred through the customer's approved secret-management...\n- Important limit: Support did not request or receive the credential secret.\n- Viewer: A Viewer has read-only access to dashboards shared with them. A Viewer can download an export when the dashboard owner has enabled downloads. A Viewer cannot edit dashboards, create schedules, manage connections, change workspace... [KB-002]",
+    "sources": [
+      {
+        "source_id": "CASE-1058",
+        "passage": "Title: Viewer could not create an API credential\nSymptoms: User had the Viewer role; Developer settings were not visible\nResolution steps: Confirmed that Viewers cannot create API credentials; An Admin created a narrowly scoped workspace credential for the approved integration; The secret was transferred through the customer's approved secret-management process\nImportant limit: Support did not request or receive the credential secret."
+      },
+      {
+        "source_id": "KB-002",
+        "passage": "Viewer: A Viewer has read-only access to dashboards shared with them. A Viewer can download an export when the dashboard owner has enabled downloads. A Viewer cannot edit dashboards, create schedules, manage connections, change workspace settings or create API credentials."
+      }
+    ],
+    "confidence": 0.64,
+    "requires_human": false,
+    "reason": "The request maps to current OrbitDesk documentation.",
+    "clarification_question": null,
+    "warnings": []
+  }
+}
